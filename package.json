@@ -62,12 +62,12 @@
     "check:tarball": "node scripts/check-tarball.ts"
   },
   "dependencies": {
-    "jose": "^6.2.12",
-    "openid-client": "^6.8.8",
+    "jose": "^6.2.18",
+    "openid-client": "^6.9.1",
     "zod": "^4.6.5"
   },
   "peerDependencies": {
-    "hono": "^4.13.14"
+    "hono": "^4.13.21"
   },
   "peerDependenciesMeta": {
     "hono": {
@@ -75,12 +75,12 @@
     }
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.3",
+    "@biomejs/biome": "2.6.8",
     "@types/node": "^22.20.5",
-    "@vitest/coverage-v8": "^5.0.3",
-    "fast-check": "^4.10.2",
-    "hono": "^4.13.14",
+    "@vitest/coverage-v8": "^5.1.1",
+    "fast-check": "^4.11.0",
+    "hono": "^4.13.21",
     "typescript": "~7.0.2",
-    "vitest": "^5.0.3"
+    "vitest": "^5.1.1"
   }
 }
