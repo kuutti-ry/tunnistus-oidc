@@ -4,6 +4,20 @@ Every notable change to `@kuutti-ry/tunnistus-oidc`, newest first, in the shape 
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-24
+
+The library's code is 0.1.2's: `dist/` differs in one comment. What changes for a consumer is the releases it asks for.
+
+### Changed
+
+- `jose` `^6.3.1` instead of `^6.2.12`, and `openid-client` `^6.9.1` instead of `^6.8.8`.
+- The repository builds and tests with TypeScript 7.1, Vitest 5.1.2, fast-check 4.11.1 and Biome 2.6.12.
+
+### Security
+
+- `zod` `^4.6.7` instead of `^4.6.5`: below 4.6.6 a large constrained collection could exhaust memory while it was validated ([GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)). The kit validates the broker's discovery document with it.
+- The optional `hono` peer, which only `@kuutti-ry/tunnistus-oidc/testing` needs, asks for `^4.13.26` instead of `^4.13.14`: the releases between them fix several advisories, the last of them [GHSA-fchq-xxfc-3c5m](https://github.com/advisories/GHSA-fchq-xxfc-3c5m).
+
 ### Fixed
 
 - `check:tarball` digests the tarball right after `pnpm pack` and compares it once the consumer run has passed, in its own memory, and `publish.yml` holds the artifact and then the registry's `dist.integrity` to that digest. The consumer run installs the dependencies from the registry and runs them with the check's own file access, so a bad release among them could have put another file under the tarball's name before the publish job uploaded it by that name. Found by the security audit of 2026-11-06 ([kuutti-ry/kumpa-app#609](https://github.com/kuutti-ry/kumpa-app/issues/609)); nothing of the library changed.
